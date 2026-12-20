@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound – English Test</title>
+<meta name="claude:search" content="Schlichte gelbe Lern-App für einen Englischtest zum Thema Sound in der Veranstaltungstechnik. Mit Lernzettel zu sound words, adjective or adverb, audio chain und physical aspects of sound (frequency, amplitude, wavelength), dazu Aufgaben mit Lösungen, Multiple-Choice-Quiz und Vokabeltrainer mit Karteikarten. Wie ein einfacher Vokabeltrainer oder Lernzettel als App.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd83d,#171407);--card:light-dark(#fffdf3,#24200d);--ink:light-dark(#141204,#fff6c9);
+--mute:light-dark(#5c5221,#c9bd85);--line:light-dark(#efd56a,#3b3415);--btn:light-dark(#141204,#ffd83d);--btnink:light-dark(#ffd83d,#141204);
+--soft:light-dark(#fff3b0,#2f2a10);--ok:light-dark(#0f7a3a,#5ee08f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(30px,6vw,46px);font-weight:900}
+h2{font-size:clamp(24px,4vw,30px);font-weight:900;margin:34px 0 14px}
+h3{font-size:19px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 10px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 8px}
+header p{color:var(--mute);margin-top:8px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+nav a{display:grid;place-items:center;min-height:46px;border-radius:12px;font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
+nav a[aria-current=true]{background:var(--btn);color:var(--btnink)}
+main section{padding:6px 0 60px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:0 0 12px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:14px 0 0}
+.jump a{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td i{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.rule{background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0}
+.rule b{display:block}
+.ex{color:var(--mute);font-size:15px}
+mark{background:var(--bg);color:var(--ink);padding:0 4px;border-radius:4px;font-weight:700}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:10px 0}
+.chain div{flex:1 1 110px;background:var(--btn);color:var(--btnink);border-radius:12px;padding:10px;text-align:center;font-weight:800;line-height:1.2}
+.chain div small{display:block;font-weight:600;opacity:.8;font-size:13px;margin-top:3px}
+.chain span{align-self:center;font-weight:900;font-size:20px}
+.lv{display:grid;gap:6px;margin:10px 0}
+.lv div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.lv i{display:block;height:14px;border-radius:7px;background:var(--btn)}
+.big{font-size:22px;font-weight:900;background:var(--btn);color:var(--btnink);border-radius:12px;padding:8px 14px;display:inline-block;margin:4px 0}
+.wave svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:14px}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:10px;align-items:center;font-weight:700;margin-top:10px}
+.sl output{text-align:right}
+input[type=range]{width:100%;height:40px;accent-color:#141204}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.stats div{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:22px;color:var(--ink)}
+.btn{background:var(--btn);color:var(--btnink);font-weight:800;padding:11px 18px;border-radius:12px;min-height:46px}
+.btn2{background:var(--soft);font-weight:700;padding:11px 16px;border-radius:12px;min-height:46px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.q{font-weight:700;margin:14px 0 8px}
+.q:first-child{margin-top:0}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{background:var(--soft);border:2px solid transparent;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.ch button.ok{border-color:var(--ok);color:var(--ok)}
+.ch button.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.why{font-size:14px;color:var(--mute);margin-top:6px}
+textarea,input[type=text],input[type=number]{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:80px}
+details.sol{margin-top:8px}
+details.sol summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+details.sol div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.calc .fb{grid-column:1/-1;font-size:14px}
+.ok-t{color:var(--ok);font-weight:700}.no-t{color:var(--bad);font-weight:700}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.found span{background:var(--btn);color:var(--btnink);border-radius:99px;padding:3px 10px;font-size:14px;font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--btn);transition:width .3s}
+.qq{font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 16px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;background:var(--soft);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:52px;font-weight:600}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.score{font-size:56px;font-weight:900;line-height:1}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{background:var(--card);border-radius:99px;padding:8px 14px;min-height:42px;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.flash{min-height:200px;display:grid;place-content:center;text-align:center;gap:8px;background:var(--btn);color:var(--btnink);border-radius:20px;padding:24px;width:100%}
+.flash b{font-size:30px;line-height:1.15}
+.flash small{opacity:.75}
+.cnt{color:var(--mute);font-size:14px}
+@media(max-width:520px){.calc{grid-template-columns:minmax(0,1fr) 110px}.calc .btn2{grid-column:1/-1}.sl{grid-template-columns:90px minmax(0,1fr) 76px}.lv div{grid-template-columns:90px minmax(0,1fr)}nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+pre,.scroll{overflow-x:auto}
+html{scroll-padding-top:80px}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Sound – English Test</h1>
+<p>Sound words · adjective or adverb · audio chain · frequency, amplitude, wavelength</p>
+</header>
+<nav><div class="wrap">
+<a href="#lernzettel" data-t="lernzettel">Lernzettel</a>
+<a href="#aufgaben" data-t="aufgaben">Aufgaben</a>
+<a href="#quiz" data-t="quiz">Quiz</a>
+<a href="#vokabeln" data-t="vokabeln">Vokabeln</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ LERNZETTEL ============ -->
+<section id="lernzettel">
+<div class="jump">
+<a href="#lz-words">Sound words</a><a href="#lz-adj">Adjective / adverb</a><a href="#lz-chain">Audio chain</a><a href="#lz-phys">Physics</a>
+</div>
+
+<h2 id="lz-words">1 · Sound words</h2>
+<div class="card">
+<h3>Timbre („TAM-ber“) = Klangfarbe</h3>
+<p>Describes the <b>quality or character</b> of a sound or voice. It helps your ears tell one sound source from another. Also called <b>tone colour</b> or <b>tone quality</b>.</p>
+</div>
+<div class="cols">
+<div class="card"><h3>Harsh / loud sounds</h3><table id="t-loud"></table></div>
+<div class="card"><h3>Stage sounds</h3><table id="t-stage"></table>
+<h3 style="margin-top:18px">Soft / quiet sounds</h3><table id="t-soft"></table></div>
+</div>
+<div class="card"><p class="ex">Example: <i>The chains <b>clanked</b> loudly as the stage set was moved. · The <b>grating</b> sound of feedback startled the audience.</i></p>
+<p class="ex" style="margin:0">Tipp: Im Test keine Basiswörter wie <i>loud, nice, bad</i> – lieber <i>ear-splitting, mellifluous, grating</i>.</p></div>
+
+<h2 id="lz-adj">2 · Adjective or adverb?</h2>
+<div class="cols">
+<div class="card">
+<h3>Adjective</h3>
+<p>describes a <b>noun</b> (wie ist etwas?)</p>
+<p class="ex">an <mark>ear-splitting</mark> squeal · a <mark>dull</mark> sound</p>
+<div class="rule"><b>After linking verbs → adjective!</b>sound, look, feel, seem, be, become, smell, taste, get</div>
+<p class="ex">The voice <u>sounds</u> <mark>husky</mark>. · The drum <u>sounds</u> <mark>dull</mark>.</p>
+</div>
+<div class="card">
+<h3>Adverb</h3>
+<p>describes a <b>verb</b>, an <b>adjective</b> or another <b>adverb</b> (wie wird etwas getan?)</p>
+<p class="ex">The door opens <mark>creakily</mark>. · They play <mark>discordantly</mark>.</p>
+<div class="rule"><b>Adverb before adjective</b>extremely harsh · unusually dull · really loud</div>
+<p class="ex">The monitor sounds <mark>extremely</mark> <mark>harsh</mark>.</p>
+</div>
+</div>
+<div class="card">
+<h3>So bildest du Adverbien</h3>
+<table>
+<tr><th>Regel</th><th>Adjective</th><th>Adverb</th></tr>
+<tr><td>+ ly</td><td>thunderous, harsh</td><td>thunderously, harshly</td></tr>
+<tr><td>-y → -ily</td><td>creaky, husky, noisy</td><td>creakily, huskily, noisily</td></tr>
+<tr><td>-le → -ly</td><td>gentle, terrible</td><td>gently, terribly</td></tr>
+<tr><td>-ic → -ically</td><td>dramatic, acoustic</td><td>dramatically, acoustically</td></tr>
+<tr><td>-ll → -lly</td><td>dull, full</td><td>dully, fully</td></tr>
+<tr><td>unregelmäßig</td><td>good · fast · hard · late</td><td>well · fast · hard · late</td></tr>
+</table>
+<p class="ex" style="margin-top:10px">Achtung: <i>hardly</i> = kaum, <i>lately</i> = in letzter Zeit. Wörter auf -ly können auch Adjektive sein: <i>friendly, lovely</i>.</p>
+</div>
+<div class="card">
+<h3>Check-Frage</h3>
+<p style="margin:0">Was wird beschrieben? <b>Ein Ding / Nomen</b> → Adjektiv. <b>Eine Tätigkeit</b> → Adverb. <b>Linking verb (sounds, looks …)</b> → Adjektiv. <b>Ein anderes Adjektiv</b> → Adverb davor.</p>
+</div>
+
+<h2 id="lz-chain">3 · Sound system / audio chain</h2>
+<div class="card">
+<p>A basic <b>sound reinforcement system</b> (Beschallungssystem) consists of four parts. Each device is linked to the next in a specific order = the <b>audio chain</b>.</p>
+<div class="chain">
+<div>Microphone<small>input device</small></div><span>→</span>
+<div>Mixer<small>control device</small></div><span>→</span>
+<div>Power amp<small>amplification device</small></div><span>→</span>
+<div>Loudspeaker<small>output device</small></div>
+</div>
+</div>
+<div class="cols">
+<div class="card">
+<h3>What does each device do?</h3>
+<p><b>Microphone:</b> picks up sound and converts it into an electrical signal.</p>
+<p><b>Mixer:</b> amplifies mic level to line level and combines signals from several microphones.</p>
+<p><b>Power amplifier:</b> boosts line level to speaker level to drive the loudspeakers.</p>
+<p style="margin:0"><b>Loudspeaker:</b> converts the electrical signal back into sound.</p>
+</div>
+<div class="card">
+<h3>Three signal levels</h3>
+<div class="lv">
+<div><span>Mic level</span><i style="width:6%"></i></div>
+<div><span>Line level</span><i style="width:30%"></i></div>
+<div><span>Speaker level</span><i style="width:100%"></i></div>
+</div>
+<p class="ex">mic level ≈ a few thousandths of a volt · line level ≈ 1 volt · speaker level ≈ 10 volts or higher</p>
+</div>
+</div>
+<div class="cols">
+<div class="card">
+<h3>Signal processors</h3>
+<p>e.g. <b>equalizers, limiters, compressors, crossovers, delays</b></p>
+<p>Inserted usually <b>between mixer and power amplifier</b> (or inside the mixer). They operate at <b>line level</b>.</p>
+<p style="margin:0">Function: to <b>enhance</b> the sound or to <b>compensate for deficiencies</b> in the sound sources or the room acoustics.</p>
+</div>
+<div class="card">
+<h3>Room acoustics</h3>
+<p>The room acts like a “signal processor”: it affects sound <b>before it is picked up</b> by the mic and <b>after it is produced</b> by the speakers.</p>
+<p style="margin:0">Good acoustics enhance the sound, poor acoustics degrade it – sometimes beyond the corrective capabilities of the equipment.</p>
+</div>
+</div>
+<div class="card">
+<h3>Goal of a sound system</h3>
+<p style="margin:0">Deliver clear, <b>intelligible</b> speech and high-quality music to the whole audience. Examples: conference hall → clear speech, little reverberation · festival → several speakers / arrays so people far from the stage hear well · cinema → surround sound system.</p>
+</div>
+
+<h2 id="lz-phys">4 · Physical aspects of sound</h2>
+<div class="card wave">
+<p>Sound is an <b>oscillation</b> (Schwingung) of air particles: areas of <b>compression</b> (Verdichtung) and <b>rarefaction</b> (Verdünnung) travel through the air. Move the sliders:</p>
+<svg id="wv" viewBox="0 0 600 180" role="img" aria-label="Sound wave with wavelength and amplitude"></svg>
+<div class="sl"><label for="sf">Frequency</label><input id="sf" type="range" min="85" max="1360" step="5" value="170"><output id="of"></output></div>
+<div class="sl"><label for="sa">Amplitude</label><input id="sa" type="range" min="15" max="70" value="50"><output id="oa"></output></div>
+<div class="stats"><div><b id="ol"></b>wavelength λ</div><div><b id="ot"></b>period T</div><div><b>340 m/s</b>speed of sound c</div></div>
+<p class="ex" style="margin:10px 0 0">The picture shows 4 metres of air.</p>
+</div>
+<div class="cols">
+<div class="card">
+<h3>Frequency (f)</h3>
+<p>= number of <b>cycles per second</b>, measured in <b>hertz (Hz)</b>. We perceive it as <b>pitch</b> (Tonhöhe): high frequency = high tone.</p>
+<p class="ex" style="margin:0">Audio frequency range (Hörbereich): 20 Hz – 20 kHz</p>
+</div>
+<div class="card">
+<h3>Amplitude</h3>
+<p>= the height of the wave (maximum deflection). It is related to <b>perceived loudness</b>: bigger amplitude = louder sound.</p>
+<p class="ex" style="margin:0">Peak = highest point · trough = lowest point</p>
+</div>
+<div class="card">
+<h3>Wavelength (λ)</h3>
+<p>= the <b>distance between two adjacent peaks</b>, measured in metres.</p>
+<span class="big">λ = c ÷ f</span>
+<p class="ex" style="margin:6px 0 0">170 Hz → 340 ÷ 170 = <b>2 m</b>. If frequency doubles, the wavelength <b>halves</b>.</p>
+</div>
+<div class="card">
+<h3>Speed, period, waveform</h3>
+<p>Speed of sound in air at room temperature ≈ <b>340 m/s</b> (331 m/s at 0 °C). It depends on the <b>density and elasticity</b> of the medium.</p>
+<p>Period T = 1 ÷ f (time for one cycle).</p>
+<p style="margin:0">A <b>pure sine wave</b> has only <b>one frequency</b>. A <b>complex sound</b> (voice, instrument) contains many frequencies.</p>
+</div>
+</div>
+<div class="card">
+<h3>Instrument families</h3>
+<table>
+<tr><th>Family</th><th>Examples</th></tr>
+<tr><td>Strings</td><td>violin, viola, cello, double bass, guitar, banjo, harp</td></tr>
+<tr><td>Woodwind</td><td>flute, clarinet, oboe, bassoon, <b>saxophone</b> (aus Metall, aber Holzbläser: Rohrblatt!)</td></tr>
+<tr><td>Brass</td><td>trumpet, trombone, French horn, tuba</td></tr>
+<tr><td>Percussion</td><td>drums, snare drum, marimba, xylophone, chimes, cymbals</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ============ AUFGABEN ============ -->
+<section id="aufgaben" hidden>
+<h2>A · Adjective or adverb?</h2>
+<div class="card" id="taskA"></div>
+
+<h2>B · Sound technician’s log</h2>
+<div class="card">
+<p class="ex">Fill each gap with your own sound word. No <i>loud, nice, bad</i>. Then compare with the suggestions.</p>
+<div id="taskB"></div>
+</div>
+
+<h2>C · Physics: calculate</h2>
+<div class="card">
+<p class="ex">Use c = 340 m/s. Decimal point or comma both work.</p>
+<div id="taskC"></div>
+</div>
+
+<h2>D · Sound system questions</h2>
+<div class="card" id="taskD"></div>
+
+<h2>E · Translate into English</h2>
+<div class="card" id="taskE"></div>
+
+<h2>F · A day full of sounds</h2>
+<div class="card">
+<p>Describe a realistic or imaginative day at work (and your way to work) in <b>5–8 sentences</b> using <b>5–8 sound words</b>. Use quiet/soft sounds as well as harsh/loud ones.</p>
+<textarea id="day" rows="7" placeholder="At 7 o'clock my alarm beeps..."></textarea>
+<p class="cnt" id="dayinfo" style="margin-top:8px"></p>
+<div class="found" id="dayfound"></div>
+<details class="sol"><summary>Beispieltext zeigen</summary><div>At 7 a.m. my alarm <b>beeps</b> and the coffee machine <b>hums</b> gently in the kitchen. On the way to the venue the tram <b>rattles</b> over the tracks. In the hall the chains <b>clank</b> as we lift the truss, and a dropped clamp hits the floor with a <b>thud</b>. During the soundcheck a <b>piercing</b> squeal of feedback makes everybody wince, so I quickly turn down the monitor. In the quiet scene the actress <b>whispers</b> and the strings sound <b>velvety</b>. At the end the audience applauds <b>thunderously</b>.</div></details>
+</div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" hidden>
+<h2>Quiz</h2>
+<div class="card" id="qz"></div>
+</section>
+
+<!-- ============ VOKABELN ============ -->
+<section id="vokabeln" hidden>
+<h2>Vokabeln</h2>
+<div class="seg" id="vset"></div>
+<div class="seg" id="vmode"></div>
+<div class="card" id="vbox"></div>
+<div class="card"><h3>Alle Wörter in dieser Liste</h3><table id="vlist"></table></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('snd_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('snd_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Vokabeldaten ---------- */
+const V={
+loud:['Harsh / loud',[
+['beep','Piepton, Signalton'],['bellow','brüllen, schallen'],['blare','schmettern, tröten'],['crackle','knistern, knacken'],['clack','klackern, klicken'],['clang','scheppern, klirren'],['clank','klirren, rasseln (Metall)'],['croak','krächzen'],['ear-splitting','ohrenbetäubend'],['full blast','volle Lautstärke'],['grating','kreischend, schrill'],['high-frequency','hochfrequent'],['huff','schnauben, schnaufen'],['rasp','schnarren, raspeln'],['scrunch','knirschen'],['zap','zischen, knallen (Strom)']]],
+stage:['Stage sounds',[
+['buzz','summen'],['discordant','unharmonisch'],['flutter','flattern'],['hiss / sizzle','zischen'],['hum','brummen'],['muffled','gedämpft'],['muted','leise, gedämpft'],['piercing','stechend, durchdringend'],['rattle','rasseln'],['swoosh','rauschen, sausen'],['tap','klopfen'],['thud','dumpfer Aufprall'],['thunderous','donnernd'],['whir','surren']]],
+soft:['Soft / quiet',[
+['breathy','hauchend'],['chime','Glockenklang'],['droning','monoton, dumpf summend'],['gentle','sanft'],['jingle','klimpern, bimmeln'],['mellifluous','wohlklingend, lieblich'],['rustle','rascheln'],['sigh','seufzen'],['swish','wischen, schwingen'],['tinkle','klingeln, klimpern'],['trill','trillern'],['velvety','samtig'],['whisper','flüstern'],['timbre','Klangfarbe']]],
+sys:['Sound system',[
+['sound reinforcement system','Beschallungssystem'],['amplifier','Verstärker'],['to amplify','verstärken'],['power amplifier','Leistungsverstärker'],['control device','Steuergerät'],['audio chain','Signalkette, Audiokette'],['loudspeaker','Lautsprecher'],['intelligible','verständlich'],['intelligibility','Verständlichkeit'],['to accomplish a goal','ein Ziel erreichen'],['to pick up sound','Ton aufnehmen'],['signal level','Pegel'],['to boost a signal','ein Signal verstärken'],['to process a signal','ein Signal verarbeiten'],['to equalize','entzerren'],['to limit','begrenzen'],['to delay','verzögern'],['to enhance','verbessern'],['to convert','umwandeln'],['to transmit','übermitteln'],['to insert','einfügen'],['to operate','arbeiten, funktionieren'],['to degrade','verschlechtern'],['deficiency','Mangel, Defizit']]],
+phys:['What is sound',[
+['oscillation','Schwingung'],['to oscillate','schwingen'],['frequency','Frequenz'],['amplitude','Amplitude, Schwingungsweite'],['wavelength','Wellenlänge'],['pitch','Tonhöhe'],['period','Periodendauer'],['rate','Rate, Geschwindigkeit'],['compression','Verdichtung'],['rarefaction','Verdünnung'],['to perceive','wahrnehmen'],['perception','Wahrnehmung'],['adjacent peaks','benachbarte Spitzen'],['trough','Tal, Tiefpunkt der Kurve'],['audio frequency range','Hörfrequenzbereich'],['successive','aufeinanderfolgend'],['knock-on effect','Dominoeffekt, Folgewirkung'],['density','Dichte'],['elasticity','Elastizität'],['random pattern','zufälliges Muster'],['to be plotted on an axis','auf einer Achse abgetragen werden'],['to be related to','verbunden sein mit'],['repetitive','sich wiederholend'],['to be denoted by','bezeichnet werden durch'],['to be generated','erzeugt werden']]]
+};
+const tbl=k=>V[k][1].map(([e,d])=>`<tr><td><b>${esc(e)}</b></td><td>${esc(d)}</td></tr>`).join('');
+$('t-loud').innerHTML=tbl('loud');$('t-stage').innerHTML=tbl('stage');$('t-soft').innerHTML=tbl('soft');
+
+/* ---------- Tabs ---------- */
+const tabs=['lernzettel','aufgaben','quiz','vokabeln'];
+function route(){
+ const h=location.hash.slice(1);
+ let t=tabs.includes(h)?h:(h.startsWith('lz-')?'lernzettel':'lernzettel');
+ tabs.forEach(x=>{$(x).hidden=x!==t});
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===t));
+ if(h.startsWith('lz-'))$(h)?.scrollIntoView();else if(tabs.includes(h))scrollTo(0,0);
+ if(t==='lernzettel')draw();
+}
+addEventListener('hashchange',route);
+
+/* ---------- Welle ---------- */
+function draw(){
+ const f=+$('sf').value,a=+$('sa').value,lam=340/f,W=600,H=180,m=90,px=W/4;
+ let d='';for(let x=0;x<=W;x+=2){const y=m-a*Math.sin(2*Math.PI*(x/px)/lam);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+ const p1=(lam/4)*px,p2=p1+lam*px,ink='currentColor';
+ let s=`<g style="color:var(--ink)"><line x1="0" y1="${m}" x2="${W}" y2="${m}" stroke="${ink}" stroke-opacity=".25" stroke-dasharray="4 4"/><path d="${d}" fill="none" stroke="${ink}" stroke-width="3"/>`;
+ if(p2<W-10){s+=`<line x1="${p1}" y1="${m-a-12}" x2="${p2}" y2="${m-a-12}" stroke="${ink}" stroke-width="2"/><line x1="${p1}" y1="${m-a-18}" x2="${p1}" y2="${m-a-6}" stroke="${ink}" stroke-width="2"/><line x1="${p2}" y1="${m-a-18}" x2="${p2}" y2="${m-a-6}" stroke="${ink}" stroke-width="2"/><text x="${(p1+p2)/2}" y="${m-a-18}" text-anchor="middle" font-size="14" font-weight="800" fill="${ink}">λ = ${lam.toFixed(2)} m</text>`}
+ s+=`<line x1="${W-20}" y1="${m}" x2="${W-20}" y2="${m-a}" stroke="${ink}" stroke-width="2"/><text x="${W-26}" y="${m-a/2+5}" text-anchor="end" font-size="13" font-weight="700" fill="${ink}">amplitude</text></g>`;
+ $('wv').innerHTML=s;
+ $('of').textContent=f+' Hz';$('oa').textContent=a<30?'quiet':a<52?'medium':'loud';
+ $('ol').textContent=(lam>=1?lam.toFixed(2):lam.toFixed(3)).replace('.',',')+' m';$('ot').textContent=(1000/f).toFixed(1).replace('.',',')+' ms';
+}
+$('sf').addEventListener('input',draw);$('sa').addEventListener('input',draw);
+
+/* ---------- Aufgabe A ---------- */
+const A=[
+['The stage door opens ___ just as the concert begins.','creaky','creakily',1,'opens = Verb → Adverb'],
+['The singer’s voice sounds ___ after three hours of rehearsal.','husky','huskily',0,'sounds = linking verb → Adjektiv'],
+['A microphone produces an ___ squeal.','ear-splitting','ear-splittingly',0,'beschreibt das Nomen squeal → Adjektiv'],
+['The two trumpets are playing ___.','discordant','discordantly',1,'playing = Verb → Adverb'],
+['The bass drum sounds unusually ___ through the PA.','dull','dully',0,'sounds = linking verb → Adjektiv (unusually ist das Adverb davor)'],
+['The audience applauds ___ after the encore.','thunderous','thunderously',1,'applauds = Verb → Adverb'],
+['The flautist plays ___ during the quiet scene.','gentle','gently',1,'plays = Verb → Adverb (gentle → gently)'],
+['The monitor sounds ___ harsh.','extreme','extremely',1,'beschreibt das Adjektiv harsh → Adverb'],
+['The monitor sounds extremely ___.','harsh','harshly',0,'sounds = linking verb → Adjektiv'],
+['Despite the technical problems, the band performs ___.','good','well',1,'performs = Verb → Adverb; good → well'],
+['The room smells ___ after the smoke machine was used.','strange','strangely',0,'smells = linking verb → Adjektiv'],
+['The technician ___ adjusted the faders.','careful','carefully',1,'adjusted = Verb → Adverb'],
+['The crowd became ___ when the band appeared.','noisy','noisily',0,'became = linking verb → Adjektiv'],
+['The old fan whirs ___ in the corner.','constant','constantly',1,'whirs = Verb → Adverb']
+];
+$('taskA').innerHTML=A.map((q,i)=>`<p class="q">${i+1}. ${esc(q[0])}</p><div class="ch" data-a="${i}"><button>${esc(q[1])}</button><button>${esc(q[2])}</button></div><p class="why" id="aw${i}" hidden></p>`).join('')+`<p class="cnt" id="ascore" style="margin-top:14px"></p>`;
+let aRight=0,aDone=0;
+$('taskA').addEventListener('click',e=>{
+ const b=e.target.closest('.ch button');if(!b)return;const box=b.parentElement;if(box.dataset.done)return;
+ const i=+box.dataset.a,k=[...box.children].indexOf(b),r=A[i][3];box.dataset.done=1;aDone++;
+ box.children[r].classList.add('ok');if(k!==r)b.classList.add('no');else aRight++;
+ const w=$('aw'+i);w.hidden=false;w.textContent=(k===r?'✓ ':'✗ ')+A[i][4];
+ $('ascore').textContent=`${aRight} von ${aDone} richtig`;
+});
+
+/* ---------- Aufgabe B ---------- */
+const B=[
+['16:00 – A rusty hinge: The backstage door makes a ___ sound.','creaky, squeaky, grating, rasping'],
+['16:15 – A frightened actor: Her voice sounds ___, and she speaks ___ into the microphone.','shaky / breathy / trembling (Adj.) · softly / hesitantly / breathily (Adv.)'],
+['17:00 – Brass rehearsal: The trumpets have a ___ tone, but the musicians play ___ when they miss the correct notes.','blaring / brassy / piercing (Adj.) · discordantly / harshly (Adv.)'],
+['18:30 – Feedback: A ___ squeal makes everyone cover their ears.','piercing, ear-splitting, grating, high-frequency'],
+['19:00 – A quiet scene: The strings play ___, creating a ___ sound.','gently / softly (Adv.) · velvety / mellifluous / muted (Adj.)'],
+['21:30 – Finale: The drums sound ___ and the crowd cheers ___.','thunderous / booming (Adj. – sound!) · wildly / enthusiastically / thunderously (Adv.)']
+];
+$('taskB').innerHTML=B.map((q,i)=>`<p class="q">${i+1}. ${esc(q[0])}</p><input type="text" id="b${i}" aria-label="Antwort ${i+1}" autocomplete="off"><details class="sol"><summary>Vorschläge</summary><div>${esc(q[1])}</div></details>`).join('');
+
+/* ---------- Aufgabe C ---------- */
+const C=[
+['A tone has a frequency of 170 Hz. Wavelength?',2,'m','λ = 340 ÷ 170 = 2 m'],
+['A bass tone has 34 Hz. Wavelength?',10,'m','λ = 340 ÷ 34 = 10 m'],
+['A tone has 3,400 Hz. Wavelength?',0.1,'m','λ = 340 ÷ 3400 = 0,1 m'],
+['A tone has 680 Hz. Wavelength?',0.5,'m','λ = 340 ÷ 680 = 0,5 m'],
+['A wave is 1.7 m long. Frequency?',200,'Hz','f = c ÷ λ = 340 ÷ 1,7 = 200 Hz'],
+['A tone has 100 Hz. Period T in milliseconds?',10,'ms','T = 1 ÷ f = 1 ÷ 100 s = 0,01 s = 10 ms']
+];
+$('taskC').innerHTML=C.map((q,i)=>`<div class="calc"><label for="c${i}">${esc(q[0])}</label><input type="text" inputmode="decimal" id="c${i}" placeholder="${q[2]}" autocomplete="off"><button class="btn2" data-c="${i}">Prüfen</button><p class="fb" id="cf${i}" hidden></p></div>`).join('');
+$('taskC').addEventListener('click',e=>{
+ const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c,q=C[i];
+ const v=parseFloat($('c'+i).value.replace(',','.').replace(/[^\d.\-]/g,''));const ok=Math.abs(v-q[1])<0.011*Math.max(1,q[1]);
+ const f=$('cf'+i);f.hidden=false;f.innerHTML=(ok?'<span class="ok-t">✓ Richtig.</span> ':'<span class="no-t">✗ Noch nicht.</span> ')+esc(q[3]);
+});
+
+/* ---------- Aufgabe D ---------- */
+const D=[
+['What does a basic sound reinforcement system consist of?','An input device (microphone), a control device (mixer), an amplification device (power amplifier) and an output device (loudspeaker).'],
+['Name 6 components/devices which are part of an audio chain.','instrument (source), microphone, cables, preamplifier, mixer, processors, power amplifier, loudspeaker, environment/room'],
+['Give two examples of venues/events in which a sound system has to accomplish a certain goal.','Conference hall: clear, intelligible speech without reverberation. Festival/outdoor event: several loudspeakers or arrays so the sound reaches people far from the stage. Cinema: surround sound system.'],
+['What is the function of the microphone?','It picks up sound (waves) and converts them into an electrical signal.'],
+['What is the function of the power amplifier?','It boosts the line level signal to speaker level to drive the loudspeakers.'],
+['What is the function of the loudspeakers?','They convert the electrical signal back into sound (waves).'],
+['Give 4 examples of processors. What are their general functions?','Equalizers, limiters, compressors, crossovers, delays. They enhance the sound, add effects or compensate for deficiencies in the sound sources or the room acoustics.'],
+['Why can the room acoustics be considered part of the sound system?','They affect the sound before it is picked up by the microphone and after it is given off by the loudspeakers.'],
+['Describe a typical sound system.','Sound is picked up and converted into an electrical signal by the mic; the mixer amplifies it to line level and combines it with other signals; processors can modify the sound; the power amplifier boosts the signal to speaker level; the speakers convert the signal back into sound.']
+];
+$('taskD').innerHTML=D.map((q,i)=>`<p class="q">${i+1}. ${esc(q[0])}</p><textarea id="d${i}" rows="2" aria-label="Antwort ${i+1}"></textarea><details class="sol"><summary>Musterlösung</summary><div>${esc(q[1])}</div></details>`).join('');
+
+/* ---------- Aufgabe E ---------- */
+const E=[
+['Ton wird aufgenommen.','Sound is picked up.'],
+['Es gibt drei Signalpegel.','There are three signal levels.'],
+['Der Leistungsverstärker verstärkt das Signal.','The power amplifier boosts (amplifies) the signal.'],
+['Ein elektrisches Signal in ein akustisches umwandeln.','to convert an electrical signal into sound'],
+['Das Signal wird verzögert, entzerrt und begrenzt.','The signal is delayed, equalized and limited.'],
+['Signalprozessoren einfügen','to insert signal processors'],
+['Ton mit guter Qualität','high-quality sound'],
+['Jedes Gerät ist mit dem nächsten verbunden.','Each device is linked to the next.'],
+['Mängel ausgleichen','to compensate for deficiencies'],
+['über die Korrekturmöglichkeiten hinaus','beyond the corrective capabilities']
+];
+$('taskE').innerHTML=E.map((q,i)=>`<p class="q">${i+1}. ${esc(q[0])}</p><input type="text" id="e${i}" aria-label="Übersetzung ${i+1}" autocomplete="off"><details class="sol"><summary>Lösung</summary><div>${esc(q[1])}</div></details>`).join('');
+
+/* ---------- Aufgabe F ---------- */
+const SW=['beep','bellow','blare','crackle','clack','clang','clank','croak','ear-splitting','earsplitting','grating','rasp','scrunch','zap','buzz','discordant','flutter','hiss','sizzle','hum','muffled','muted','piercing','rattle','swoosh','tap','thud','thunderous','whir','whirr','breathy','chime','droning','drone','gentle','jingle','mellifluous','rustle','sigh','swish','tinkle','trill','velvety','whisper','creak','creaky','squeak','squeal','husky','harsh','dull','boom','booming','screech','click','bang','roar','murmur','hiss','crash','thump','crunch','ring','howl'];
+const rx=[...new Set(SW)].map(w=>{const st=w.replace(/e$/,''),l=st.slice(-1);return[w,new RegExp(`\\b${st.replace('-','-?')}(?:${l})?(?:e|es|s|ed|d|ing|ly|y|ily|ingly|ingly)?\\b`,'i')]});
+function day(){
+ const t=$('day').value,found=rx.filter(([w,r])=>r.test(t)).map(([w])=>w);
+ const sent=(t.match(/[.!?]+(\s|$)/g)||[]).length;
+ $('dayinfo').textContent=`${sent} Sätze · ${found.length} Sound-Wörter erkannt`+(sent>=5&&found.length>=5?' – passt!':' (Ziel: 5–8 / 5–8)');
+ $('dayfound').innerHTML=found.map(w=>`<span>${esc(w)}</span>`).join('');
+}
+$('day').addEventListener('input',day);
+
+/* ---------- Quiz ---------- */
+const Q=[
+['Which instrument belongs to the woodwind family?',['Saxophone','Trombone','French horn'],'Saxophone has a reed → woodwind, although it is made of metal.'],
+['Which group contains only percussion instruments?',['Marimba, chimes, snare drum','Viola, cello, banjo','Oboe, flute, bassoon']],
+['Which instrument belongs to the string family?',['Double bass','Tuba','Clarinet']],
+['Which device converts sound into an electrical signal?',['Microphone','Mixer','Loudspeaker']],
+['Which order is correct in a basic system?',['Mic → mixer → amplifier → speaker','Mic → speaker → mixer → amplifier','Mixer → mic → amplifier → speaker']],
+['What does the power amplifier do?',['Boosts line level to speaker level','Converts sound into electricity','Combines microphone signals']],
+['At which signal level do typical signal processors operate?',['Line level','Microphone level','Speaker level']],
+['Why do room acoustics matter?',['They affect sound before pickup and after playback','They only affect the mixer','They replace signal processors']],
+['What is frequency?',['Cycles per second','Distance between peaks','Speed of a wave']],
+['Which property is related to perceived loudness?',['Amplitude','Wavelength','Period']],
+['What is the approximate speed of sound in air at room temperature?',['340 m/s','331 m/s','5,100 m/s'],'331 m/s is the speed at 0 °C.'],
+['What happens to wavelength if frequency doubles at constant wave speed?',['It halves','It doubles','It stays the same']],
+['What characterises a pure sine wave?',['One frequency','Random oscillations','Many different frequencies']],
+['A tone has a frequency of 170 Hz. What is its wavelength at 340 m/s?',['2 m','0.5 m','170 m'],'λ = 340 ÷ 170 = 2 m'],
+['What is wavelength?',['The distance between two adjacent peaks','The height of the wave','The number of cycles per second']],
+['How strong is a microphone level signal?',['A few thousandths of a volt','About one volt','Ten volts or more']],
+['Which device combines several microphone signals?',['Mixer','Power amplifier','Loudspeaker']],
+['Where are signal processors usually inserted?',['Between mixer and power amplifier','Between microphone and mixer cable','After the loudspeaker']],
+['The audio frequency range of human hearing is about …',['20 Hz – 20 kHz','2 Hz – 2 kHz','200 Hz – 200 kHz']],
+['“Rarefaction” means …',['Verdünnung','Verdichtung','Schwingung']],
+['“Timbre” describes …',['the quality or character of a sound','the speed of a sound','the loudness of a sound']],
+['Which word describes a soft, quiet sound?',['whisper','blare','clang']],
+['Which word describes a harsh, loud sound?',['ear-splitting','velvety','mellifluous']],
+['“Hum” means …',['brummen','zischen','klopfen']],
+['“Muffled” means …',['gedämpft','ohrenbetäubend','rasselnd']],
+['The guitarist plays very ___.',['quietly','quiet','quietness'],'plays = Verb → Adverb'],
+['The new speakers sound ___.',['amazing','amazingly','amaze'],'sound = linking verb → Adjektiv'],
+['She did the soundcheck ___.',['well','good','goodly'],'good → well'],
+['The feedback was ___ loud.',['terribly','terrible','terribler'],'Adverb vor einem Adjektiv'],
+['A ___ voice is soft and full of air.',['breathy','grating','thunderous']]
+];
+let qs,qi,qr,wrong;
+function qStart(list){qs=shuf(list||Q.map((_,i)=>i));qi=0;qr=0;wrong=[];qShow()}
+function qShow(){
+ if(qi>=qs.length){
+  const best=Math.max(store.get('best',0),Math.round(qr/qs.length*100));store.set('best',best);
+  $('qz').innerHTML=`<p class="score">${qr} / ${qs.length}</p><p>${qr===qs.length?'Perfekt – du bist bereit!':qr/qs.length>=.75?'Sehr gut! Schau dir die Fehler noch mal an.':'Wiederhole die falschen Fragen und lies den Lernzettel.'}</p><p class="cnt">Bestes Ergebnis bisher: ${best} %</p><div class="row">${wrong.length?'<button class="btn" id="qwr">Falsche wiederholen</button>':''}<button class="btn2" id="qnew">Neues Quiz</button></div>`;
+  return;
+ }
+ const q=Q[qs[qi]],opts=shuf(q[1].map((t,k)=>({t,ok:k===0})));
+ $('qz').innerHTML=`<p class="cnt">Frage ${qi+1} von ${qs.length} · ${qr} richtig</p><div class="bar"><i style="width:${qi/qs.length*100}%"></i></div><p class="qq">${esc(q[0])}</p><div class="opts">${opts.map(o=>`<button data-ok="${o.ok?1:0}">${esc(o.t)}</button>`).join('')}</div><p class="why" id="qwhy"></p><div class="row" id="qnext" hidden><button class="btn" id="qgo">Weiter</button></div>`;
+}
+$('qz').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='qgo'){qi++;qShow();return}
+ if(b.id==='qnew'){qStart();return}
+ if(b.id==='qwr'){qStart(wrong);return}
+ if(b.dataset.ok===undefined||b.parentElement.dataset.done)return;
+ b.parentElement.dataset.done=1;const ok=b.dataset.ok==='1',q=Q[qs[qi]];
+ b.parentElement.querySelectorAll('button').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('ok')});
+ if(ok)qr++;else{b.classList.add('no');wrong.push(qs[qi])}
+ $('qwhy').textContent=(ok?'✓ Richtig. ':'✗ Richtig ist: '+q[1][0]+'. ')+(q[2]||'');
+ $('qnext').hidden=false;$('qgo').focus();
+});
+qStart();
+
+/* ---------- Vokabeln ---------- */
+let vs=store.get('vs','all'),vm='cards',known=store.get('known',{}),deck=[],vi=0,flip=false,dir='en';
+const sets=[['all','Alle'],...Object.entries(V).map(([k,v])=>[k,v[0]])];
+const words=()=>vs==='all'?Object.values(V).flatMap(v=>v[1]):V[vs][1];
+function vHead(){
+ $('vset').innerHTML=sets.map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===vs}">${esc(n)}</button>`).join('');
+ $('vmode').innerHTML=[['cards','Karteikarten'],['mc','Auswahl'],['type','Schreiben']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===vm}">${n}</button>`).join('');
+ $('vlist').innerHTML=words().map(([e,d])=>`<tr><td><b>${esc(e)}</b></td><td>${esc(d)}</td><td>${known[e]?'✓':''}</td></tr>`).join('');
+}
+function vStart(){
+ const w=words();deck=shuf(vm==='cards'?[...w.filter(x=>!known[x[0]]),...w.filter(x=>known[x[0]])]:w);
+ if(vm==='cards')deck=[...shuf(w.filter(x=>!known[x[0]])),...shuf(w.filter(x=>known[x[0]]))];
+ vi=0;flip=false;vScore=0;vHead();vShow();
+}
+let vScore=0;
+const norm=s=>s.toLowerCase().replace(/\(.*?\)/g,'').replace(/^to /,'').replace(/[^a-z\s-]/g,'').replace(/\s+/g,' ').trim();
+function vShow(){
+ const n=words().length,k=words().filter(x=>known[x[0]]).length;
+ if(vi>=deck.length){$('vbox').innerHTML=`<p class="score">${vm==='cards'?k+' / '+n:vScore+' / '+deck.length}</p><p>${vm==='cards'?'Wörter als gewusst markiert.':'richtig beantwortet.'}</p><div class="row"><button class="btn" data-v="again">Nochmal</button>${vm==='cards'?'<button class="btn2" data-v="reset">Markierungen löschen</button>':''}</div>`;return}
+ const [e,d]=deck[vi],head=`<p class="cnt">${vi+1} / ${deck.length} · ${k} von ${n} gewusst</p><div class="bar"><i style="width:${vi/deck.length*100}%"></i></div>`;
+ if(vm==='cards'){
+  const front=dir==='en'?e:d,back=dir==='en'?d:e;
+  $('vbox').innerHTML=head+`<button class="flash" data-v="flip"><b>${esc(flip?back:front)}</b><small>${flip?esc(front):'Tippen zum Umdrehen'}</small></button><div class="row"><button class="btn2" data-v="dir">${dir==='en'?'EN → DE':'DE → EN'}</button>${flip?'<button class="btn2" data-v="no">Nochmal üben</button><button class="btn" data-v="yes">Gewusst</button>':''}</div>`;
+ }else if(vm==='mc'){
+  const others=shuf(words().filter(x=>x[0]!==e)).slice(0,3),opts=shuf([[e,d,1],...others.map(x=>[...x,0])]);
+  $('vbox').innerHTML=head+`<p class="qq">${esc(dir==='en'?e:d)}</p><div class="opts">${opts.map(o=>`<button data-mc="${o[2]}">${esc(dir==='en'?o[1]:o[0])}</button>`).join('')}</div><div class="row"><button class="btn2" data-v="dir">${dir==='en'?'EN → DE':'DE → EN'}</button><button class="btn" data-v="next" id="vnext" hidden>Weiter</button></div>`;
+ }else{
+  $('vbox').innerHTML=head+`<p class="qq">${esc(d)}</p><form id="vf"><input type="text" id="vin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="English word" aria-label="Englisches Wort"><div class="row"><button class="btn" type="submit">Prüfen</button><button class="btn2" type="button" data-v="skip">Lösung</button></div></form><p class="why" id="vfb"></p>`;
+  $('vin').focus();
+ }
+}
+function mark(e,ok){known[e]=ok;if(!ok)delete known[e];store.set('known',known)}
+$('vset').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;vs=b.dataset.s;store.set('vs',vs);vStart()});
+$('vmode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;vm=b.dataset.m;vStart()});
+$('vbox').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,cur=deck[vi];
+ if(v==='flip'){flip=!flip;vShow()}
+ else if(v==='dir'){dir=dir==='en'?'de':'en';flip=false;vShow()}
+ else if(v==='yes'||v==='no'){mark(cur[0],v==='yes');vi++;flip=false;vHead();vShow()}
+ else if(v==='next'){vi++;vShow()}
+ else if(v==='again'){vStart()}
+ else if(v==='reset'){known={};store.set('known',known);vStart()}
+ else if(v==='skip'){$('vfb').innerHTML=`Lösung: <b>${esc(cur[0])}</b>`;setTimeout(()=>{vi++;vShow()},1600)}
+ else if(b.dataset.mc!==undefined&&!b.parentElement.dataset.done){
+  b.parentElement.dataset.done=1;const ok=b.dataset.mc==='1';
+  b.parentElement.querySelectorAll('button').forEach(x=>{if(x.dataset.mc==='1')x.classList.add('ok')});
+  if(ok){vScore++;mark(cur[0],true)}else b.classList.add('no');
+  vHead();$('vnext').hidden=false;$('vnext').focus();
+ }
+});
+$('vbox').addEventListener('submit',e=>{
+ e.preventDefault();const cur=deck[vi],val=norm($('vin').value);
+ const ok=cur[0].split('/').some(x=>norm(x)===val);
+ if(ok){vScore++;mark(cur[0],true)}
+ $('vfb').innerHTML=ok?`<span class="ok-t">✓ Richtig: ${esc(cur[0])}</span>`:`<span class="no-t">✗ Richtig ist: ${esc(cur[0])}</span>`;
+ setTimeout(()=>{vi++;vHead();vShow()},ok?900:2000);
+});
+vStart();
+
+/* ---------- Start ---------- */
+route();day();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
