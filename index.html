@@ -302,6 +302,7 @@ html{scroll-padding-top:80px}
 <h2>Vokabeln</h2>
 <div class="seg" id="vset"></div>
 <div class="seg" id="vmode"></div>
+<div class="seg" id="vfilter"></div>
 <div class="card" id="vbox"></div>
 <div class="card"><h3>Alle Wörter in dieser Liste</h3><table id="vlist"></table></div>
 </section>
@@ -509,16 +510,19 @@ $('qz').addEventListener('click',e=>{
 qStart();
 
 /* ---------- Vokabeln ---------- */
-let vs=store.get('vs','all'),vm='cards',known=store.get('known',{}),deck=[],vi=0,flip=false,dir='en';
+let vs=store.get('vs','all'),vm='cards',vonly=store.get('vonly',false),known=store.get('known',{}),deck=[],vi=0,flip=false,dir='en';
 const sets=[['all','Alle'],...Object.entries(V).map(([k,v])=>[k,v[0]])];
 const words=()=>vs==='all'?Object.values(V).flatMap(v=>v[1]):V[vs][1];
+const pool=()=>vonly?words().filter(x=>!known[x[0]]):words();
 function vHead(){
  $('vset').innerHTML=sets.map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===vs}">${esc(n)}</button>`).join('');
  $('vmode').innerHTML=[['cards','Karteikarten'],['mc','Auswahl'],['type','Schreiben']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===vm}">${n}</button>`).join('');
+ const open=words().filter(x=>!known[x[0]]).length;
+ $('vfilter').innerHTML=`<button data-f="0" aria-pressed="${!vonly}">Alle Wörter</button><button data-f="1" aria-pressed="${vonly}">Nur noch nicht gewusste (${open})</button>`;
  $('vlist').innerHTML=words().map(([e,d])=>`<tr><td><b>${esc(e)}</b></td><td>${esc(d)}</td><td>${known[e]?'✓':''}</td></tr>`).join('');
 }
 function vStart(){
- const w=words();deck=shuf(vm==='cards'?[...w.filter(x=>!known[x[0]]),...w.filter(x=>known[x[0]])]:w);
+ const w=pool();deck=shuf(w);
  if(vm==='cards')deck=[...shuf(w.filter(x=>!known[x[0]])),...shuf(w.filter(x=>known[x[0]]))];
  vi=0;flip=false;vScore=0;vHead();vShow();
 }
@@ -526,7 +530,8 @@ let vScore=0;
 const norm=s=>s.toLowerCase().replace(/\(.*?\)/g,'').replace(/^to /,'').replace(/[^a-z\s-]/g,'').replace(/\s+/g,' ').trim();
 function vShow(){
  const n=words().length,k=words().filter(x=>known[x[0]]).length;
- if(vi>=deck.length){$('vbox').innerHTML=`<p class="score">${vm==='cards'?k+' / '+n:vScore+' / '+deck.length}</p><p>${vm==='cards'?'Wörter als gewusst markiert.':'richtig beantwortet.'}</p><div class="row"><button class="btn" data-v="again">Nochmal</button>${vm==='cards'?'<button class="btn2" data-v="reset">Markierungen löschen</button>':''}</div>`;return}
+ if(!deck.length){$('vbox').innerHTML=`<p class="score">${k} / ${n}</p><p>Alles gewusst! In dieser Liste ist nichts mehr offen.</p><div class="row"><button class="btn" data-v="all">Alle Wörter üben</button><button class="btn2" data-v="reset">Markierungen löschen</button></div>`;return}
+ if(vi>=deck.length){$('vbox').innerHTML=`<p class="score">${vm==='cards'?k+' / '+n:vScore+' / '+deck.length}</p><p>${vm==='cards'?'Wörter als gewusst markiert.':'richtig beantwortet.'}</p><div class="row"><button class="btn" data-v="again">${vonly?'Offene nochmal':'Nochmal'}</button>${vm==='cards'?'<button class="btn2" data-v="reset">Markierungen löschen</button>':''}</div>`;return}
  const [e,d]=deck[vi],head=`<p class="cnt">${vi+1} / ${deck.length} · ${k} von ${n} gewusst</p><div class="bar"><i style="width:${vi/deck.length*100}%"></i></div>`;
  if(vm==='cards'){
   const front=dir==='en'?e:d,back=dir==='en'?d:e;
@@ -541,6 +546,7 @@ function vShow(){
 }
 function mark(e,ok){known[e]=ok;if(!ok)delete known[e];store.set('known',known)}
 $('vset').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;vs=b.dataset.s;store.set('vs',vs);vStart()});
+$('vfilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;vonly=b.dataset.f==='1';store.set('vonly',vonly);vStart()});
 $('vmode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;vm=b.dataset.m;vStart()});
 $('vbox').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,cur=deck[vi];
@@ -549,19 +555,20 @@ $('vbox').addEventListener('click',e=>{
  else if(v==='yes'||v==='no'){mark(cur[0],v==='yes');vi++;flip=false;vHead();vShow()}
  else if(v==='next'){vi++;vShow()}
  else if(v==='again'){vStart()}
+ else if(v==='all'){vonly=false;store.set('vonly',vonly);vStart()}
  else if(v==='reset'){known={};store.set('known',known);vStart()}
- else if(v==='skip'){$('vfb').innerHTML=`Lösung: <b>${esc(cur[0])}</b>`;setTimeout(()=>{vi++;vShow()},1600)}
+ else if(v==='skip'){mark(cur[0],false);vHead();$('vfb').innerHTML=`Lösung: <b>${esc(cur[0])}</b>`;setTimeout(()=>{vi++;vShow()},1600)}
  else if(b.dataset.mc!==undefined&&!b.parentElement.dataset.done){
   b.parentElement.dataset.done=1;const ok=b.dataset.mc==='1';
   b.parentElement.querySelectorAll('button').forEach(x=>{if(x.dataset.mc==='1')x.classList.add('ok')});
-  if(ok){vScore++;mark(cur[0],true)}else b.classList.add('no');
+  if(ok){vScore++;mark(cur[0],true)}else{b.classList.add('no');mark(cur[0],false)}
   vHead();$('vnext').hidden=false;$('vnext').focus();
  }
 });
 $('vbox').addEventListener('submit',e=>{
  e.preventDefault();const cur=deck[vi],val=norm($('vin').value);
  const ok=cur[0].split('/').some(x=>norm(x)===val);
- if(ok){vScore++;mark(cur[0],true)}
+ if(ok){vScore++;mark(cur[0],true)}else mark(cur[0],false);
  $('vfb').innerHTML=ok?`<span class="ok-t">✓ Richtig: ${esc(cur[0])}</span>`:`<span class="no-t">✗ Richtig ist: ${esc(cur[0])}</span>`;
  setTimeout(()=>{vi++;vHead();vShow()},ok?900:2000);
 });
